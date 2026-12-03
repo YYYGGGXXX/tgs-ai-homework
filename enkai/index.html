@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3eb">
+<meta name="description" content="人数・コース・開催日から、宴会の仕込み量と発注締切をまとめる演習用のウェブアプリ。">
+<title>宴会仕込みノート｜人数から、段取りまで。</title>
+<style>
+:root{--paper:#f6f3eb;--card:#fffefb;--ink:#233b30;--muted:#69736c;--line:#dedfd4;--green:#2b5945;--green-light:#e9efe6;--orange:#bc5a31;--peach:#f5e1ce;--danger:#a93c2f;--radius:20px;--shadow:0 8px 28px rgba(39,54,39,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.65}button,input,select{font:inherit}button,a,input,select,summary{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bb6e35;outline-offset:4px}a{color:inherit}button{color:inherit}.shell{max-width:1240px;padding:0 32px;margin:auto}.site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:98px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:13px;align-items:center;text-decoration:none}.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff9e9}.brand-mark svg{width:25px;height:25px}.brand-title{font-weight:750;font-size:19px;letter-spacing:.05em}.brand-sub{font-size:10px;letter-spacing:.16em;display:block;color:var(--muted);line-height:1.3;margin-top:2px}.header-right{display:flex;align-items:center;gap:18px}.header-note{font-size:12px;color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid #b9c1b4;border-radius:99px;padding:4px 11px;font-size:11px;font-weight:650;white-space:nowrap}.badge-dot{width:5px;height:5px;border-radius:100%;background:#7e8b62}.hero{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:45px 0 36px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--orange);font-weight:750;margin:0 0 13px}.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:clamp(29px,3.1vw,42px);line-height:1.42;letter-spacing:.035em;margin:0 0 13px;font-weight:650}.hero-copy{font-size:13px;color:var(--muted);margin:0;line-height:1.9}.hero-note{width:238px;flex-shrink:0;padding:18px 20px 18px 22px;border-left:1px solid #bfc8b6;position:relative}.hero-note strong{font-size:13px;display:block;margin-bottom:7px}.hero-note p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}.hero-note svg{width:46px;height:46px;position:absolute;right:0;top:-19px;opacity:.5}.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);align-items:start;gap:24px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.form-card{padding:26px 25px 24px}.card-heading{display:flex;align-items:center;gap:11px;margin:0 0 24px;font-size:17px;font-weight:750;letter-spacing:.04em}.step-number{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:1px solid #bac8b6;color:var(--green);font-size:11px;font-weight:600;letter-spacing:0}.field{margin-bottom:25px}.label-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.field-label{font-size:12px;font-weight:700}.optional-note{font-size:10px;color:var(--muted)}.headcount-control{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.stepper{height:43px;border:1px solid #d6ddcf;border-radius:10px;background:#f7f8f1;font-size:22px;font-weight:400;line-height:1;transition:background .15s}.stepper:hover{background:#eaf0e3}.count-wrap{position:relative}.count-wrap input{width:100%;height:53px;font-size:29px;font-weight:650;letter-spacing:.02em;text-align:center;padding:4px 27px 4px 10px;border:0;background:transparent;color:var(--ink);font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}.count-wrap input::-webkit-inner-spin-button,.count-wrap input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.count-unit{position:absolute;right:15px;top:20px;font-size:12px;color:var(--muted)}.preset-row{display:flex;gap:7px;justify-content:center;margin-top:10px}.preset{padding:3px 13px;font-size:11px;border:1px solid var(--line);background:transparent;border-radius:99px}.preset.active,.preset:hover{background:var(--green-light);border-color:#9dae99;color:var(--green)}.course-list{display:grid;gap:8px}.course-option{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;transition:background .15s,border .15s}.course-option:has(input:checked){border-color:var(--green);background:#f0f4e9;box-shadow:0 0 0 1px var(--green)}.course-option input{width:15px;height:15px;accent-color:var(--green);margin:0;flex-shrink:0}.course-label{flex:1}.course-title{display:block;font-size:13px;font-weight:700}.course-description{display:block;font-size:10px;color:var(--muted);margin-top:2px}.course-number{font-size:9px;color:#7a8871;letter-spacing:.1em}.date-input{width:100%;height:45px;border:1px solid #cbd3c3;border-radius:10px;color:var(--ink);background:#fffefb;padding:9px 12px;min-width:0;font-size:14px}.field-help{font-size:10px;color:var(--muted);margin:7px 0 0;line-height:1.6}.field-error{margin:7px 0 0;font-size:11px;line-height:1.5;color:var(--danger)}[hidden]{display:none!important}[aria-invalid=true]{border-color:var(--danger)!important}.submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;border:0;border-radius:11px;background:var(--green);color:white;font-size:13px;font-weight:700;letter-spacing:.04em;transition:background .2s,transform .2s}.submit:hover{background:#204633;transform:translateY(-1px)}.submit svg{width:15px;height:15px}.form-caption{text-align:center;font-size:10px;color:var(--muted);margin:10px 0 0}.form-rule{border-top:1px solid var(--line);padding-top:18px;margin-top:21px}.form-rule strong{font-size:11px;display:block;margin-bottom:4px}.form-rule p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}.results-column{display:grid;gap:18px;min-width:0}.plan-top{border-radius:var(--radius);background:var(--peach);border:1px solid #e7cbb4;padding:23px 25px 21px;position:relative;overflow:hidden}.plan-top:after{content:"";display:block;width:138px;height:138px;border:1px solid #e6c3a6;border-radius:50%;position:absolute;right:-45px;top:-54px;pointer-events:none}.plan-top:before{content:"";display:block;width:138px;height:138px;border:1px solid #e6c3a6;border-radius:50%;position:absolute;right:-24px;top:-45px;pointer-events:none}.plan-kicker{margin:0 0 9px;color:#92603e;font-size:10px;letter-spacing:.12em;font-weight:700}.plan-title{font-size:24px;font-weight:700;line-height:1.45;margin:0;letter-spacing:.025em}.plan-title span{font-family:Georgia,serif;font-size:37px;line-height:1;vertical-align:-1px;margin-right:2px}.plan-date{font-size:12px;color:#6f665b;margin-top:8px;position:relative;z-index:1}.plan-metrics{display:flex;align-items:center;gap:18px;margin-top:18px;padding-top:15px;border-top:1px solid #dec2a8}.metric{font-size:11px;color:#746957}.metric b{font-size:16px;color:#4f503c;margin-right:4px}.metric+.metric{border-left:1px solid #dec2a8;padding-left:18px}.result-card{padding:23px 24px 21px}.result-card .card-heading{margin-bottom:16px}.section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.section-top .card-heading{margin:0}.small-note{font-size:10px;color:var(--muted)}.table-wrap{width:100%;overflow:auto}table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}th{font-weight:600;font-size:10px;color:var(--muted);padding:12px 0 9px;border-bottom:1px solid #d3dace}td{padding:13px 0;border-bottom:1px solid #e6e8df;vertical-align:middle;font-size:12px}tbody tr:last-child td{border-bottom:0}th:nth-child(1){width:30%}th:nth-child(2){width:21%}th:nth-child(3){width:29%}th:nth-child(4){width:20%}td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums}.ingredient-name{font-weight:650;display:block;margin-bottom:2px}.ingredient-unit{color:var(--muted);font-size:9px;display:block}.quantity{font-size:16px;font-weight:700}.pack-main{font-size:12px;font-weight:600;display:block}.pack-sub{font-size:9px;color:var(--muted);display:block}.due-small{display:block;font-size:11px;font-weight:600}.due-time{display:block;font-size:9px;color:var(--muted)}.table-footnote{margin:10px 0 0;padding:11px 12px;border-radius:8px;background:#f2f4ed;font-size:10px;color:#63705e;line-height:1.8}.deadlines{display:grid;gap:8px;margin-top:16px}.deadline-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 13px;background:#f4f6ef;border:1px solid #e1e5d9;border-radius:11px}.calendar-day{width:41px;min-height:42px;text-align:center;border:1px solid #d8ddcd;background:var(--card);border-radius:8px;line-height:1.25;padding:4px 2px}.calendar-day small{font-size:8px;display:block;color:var(--muted)}.calendar-day b{font-size:19px;font-weight:600}.deadline-name{font-size:12px;font-weight:650}.deadline-desc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:1px}.deadline-status{font-size:9px;background:#e4ebdc;border-radius:99px;padding:3px 8px;color:var(--green);white-space:nowrap}.deadline-row.overdue{background:#fcf1e8;border-color:#edcfba}.deadline-row.overdue .deadline-status{background:#f1daca;color:#904722}.deadline-warning{font-size:11px;color:#91502b;margin:12px 0 0;border-left:3px solid #ce8b60;padding-left:10px;line-height:1.8}.action-row{display:flex;align-items:center;gap:8px;margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}.secondary{border:1px solid #cbd4c3;background:var(--card);border-radius:9px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:650;min-height:39px}.secondary:hover{background:#f0f4e9}.secondary svg{width:13px;height:13px}.action-hint{font-size:10px;color:var(--muted);margin-left:auto}.empty-state{padding:60px 24px;text-align:center;color:var(--muted);font-size:13px;line-height:2}.empty-state .empty-icon{display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid #d4daca;border-radius:50%;font-size:25px;margin-bottom:14px;color:#8b987e}.empty-state h2{font-size:17px;color:var(--ink);margin:0 0 6px}.checklist-card{padding:23px 25px}.checklist-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.checklist-header h2{font-size:14px;margin:0}.checklist-count{color:var(--muted);font-size:10px}.checklist{display:grid;gap:9px}.checklist label{display:flex;align-items:flex-start;gap:9px;font-size:11px;cursor:pointer}.checklist input{margin:3px 0 0;accent-color:var(--green);width:14px;height:14px}.checklist label:has(input:checked) span{color:#899081;text-decoration:line-through}.rules{margin:24px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.rules summary{font-size:12px;font-weight:650;padding:18px 0;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.rules summary::-webkit-details-marker{display:none}.rules summary::after{content:"＋";font-size:18px;font-weight:400;color:var(--muted)}.rules[open] summary::after{content:"－"}.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;padding:0 0 22px;font-size:11px;color:var(--muted)}.rules-grid h3{font-size:12px;color:var(--ink);margin:0 0 6px}.rules-grid p{margin:0;line-height:1.9}.site-footer{display:flex;justify-content:space-between;gap:16px;font-size:10px;color:#7b8275;padding:0 0 28px}.footer-tag{letter-spacing:.14em}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.toast{position:fixed;bottom:23px;left:50%;transform:translateX(-50%);border-radius:99px;background:var(--ink);color:white;padding:11px 20px;font-size:12px;z-index:15;max-width:calc(100% - 30px);box-shadow:0 6px 25px #223b3033;text-align:center}.print-only{display:none}dialog{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);background:var(--card)}dialog::backdrop{background:#233b3066}dialog h2{font-size:18px;margin:0 0 10px}dialog p{font-size:12px;color:var(--muted)}dialog textarea{width:100%;height:260px;padding:12px;resize:vertical;background:#f5f6f0;border:1px solid #c9d3bf;border-radius:8px;color:var(--ink);font:12px/1.7 monospace}dialog .dialog-actions{margin-top:12px;display:flex;gap:8px;justify-content:flex-end}
+@media(min-width:1080px){.form-card{position:sticky;top:20px}}
+@media(max-width:1000px){.shell{padding:0 24px}.workspace{grid-template-columns:300px minmax(0,1fr);gap:18px}.form-card{padding:23px 20px}.result-card{padding:21px 19px}.hero{padding-top:35px}.hero-note{width:205px}.quantity{font-size:14px}.ingredient-unit{font-size:8px}.deadline-row{grid-template-columns:36px minmax(0,1fr) auto;gap:9px;padding:10px}.calendar-day{width:35px}.deadline-status{font-size:8px;padding:3px 6px}.action-hint{display:none}.plan-title{font-size:21px}}
+@media(max-width:760px){.shell{padding:0 18px}.site-header{min-height:78px}.brand-title{font-size:16px}.brand-sub{font-size:8px}.brand-mark{width:35px;height:35px}.header-note{display:none}.badge{font-size:9px;padding:3px 8px}.hero{padding:30px 0 25px;display:block}.hero h1{font-size:32px}.hero-copy{font-size:12px}.hero-note{display:none}.workspace{grid-template-columns:1fr;gap:18px}.form-card{padding:22px}.card-heading{font-size:16px;margin-bottom:20px}.field{margin-bottom:21px}.headcount-control{max-width:290px;margin:auto}.count-wrap input{height:50px}.form-rule{display:none}.course-list{grid-template-columns:repeat(3,1fr);gap:8px}.course-option{padding:11px 8px;display:block;text-align:center}.course-option input{position:absolute;top:7px;right:7px;width:12px;height:12px}.course-title{padding-top:9px;font-size:12px}.course-description{font-size:9px;line-height:1.5;margin-top:4px}.course-number{display:none}.date-input{height:47px}.form-caption{font-size:10px}.plan-top{padding:21px 22px}.plan-title{font-size:23px}.plan-title span{font-size:34px}.result-card{padding:22px 18px}.section-top{gap:8px}.small-note{font-size:9px}.quantity{font-size:15px}.ingredient-unit{font-size:9px}.pack-main{font-size:11px}.deadline-row{grid-template-columns:40px minmax(0,1fr) auto;padding:12px}.calendar-day{width:39px}.deadline-status{font-size:9px;padding:3px 8px}.rules-grid{grid-template-columns:1fr;gap:17px}.site-footer{display:block;line-height:1.9}.site-footer span{display:block}.action-row .secondary{flex:1}.checklist-card{padding:22px}.checklist label{font-size:12px}.rules summary{font-size:11px}}
+@media(max-width:390px){.shell{padding:0 13px}.form-card{padding:20px 17px}.result-card{padding:20px 13px}.hero h1{font-size:29px}.course-title{font-size:11px}.course-description{font-size:8px}.plan-title{font-size:21px}.quantity{font-size:13px}.pack-main{font-size:10px}.ingredient-name{font-size:11px}.ingredient-unit{font-size:8px}.due-small{font-size:10px}.deadline-name{font-size:11px}.deadline-status{font-size:8px}.badge{padding:3px 6px}}
+@media print{@page{size:A4;margin:15mm}body{background:white;font-size:10pt;color:#172b20}.shell{max-width:none;padding:0}.site-header{min-height:45px;margin-bottom:14px}.header-note{display:block}.hero,.form-card,.action-row,.rules,.checklist-card,.site-footer,.toast,dialog{display:none!important}.workspace{display:block}.results-column{display:block}.plan-top{background:#f4f1e9!important;box-shadow:none;border:1px solid #bbb;border-radius:8px;padding:12px 16px;margin-bottom:14px;break-inside:avoid}.plan-top:before,.plan-top:after{display:none}.plan-kicker{margin-bottom:4px}.plan-title{font-size:19pt}.plan-title span{font-size:25pt}.plan-metrics{margin-top:9px;padding-top:8px}.card{box-shadow:none;border-color:#bbb;border-radius:8px}.result-card{padding:13px 16px}.card-heading{font-size:13pt}.deadline-row,table tr{break-inside:avoid}th{font-size:8pt}td{padding:9px 0;font-size:9pt}.quantity{font-size:12pt}.ingredient-unit,.pack-sub,.due-time{font-size:8pt}.deadline-row{padding:8px 10px}.deadline-name{font-size:10pt}.deadline-desc,.deadline-status{font-size:8pt}.print-only{display:block;font-size:8pt;color:#555;margin:14px 0 0;line-height:1.7}.results-column:has(#empty-state:not([hidden])){display:block}.empty-state{padding:20px}.table-footnote{font-size:8pt}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="site-header">
+  <a class="brand" href="#top" aria-label="宴会仕込みノート ページ先頭へ">
+   <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 17h22c-1 8-5.5 10-11 10S6 25 5 17Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 14h24M12 29h8M11 5c-3 3 3 4 0 7M17 3c-3 3 3 4 0 7M23 5c-3 3 3 4 0 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+   <span class="brand-title">宴会仕込みノート<span class="brand-sub">ENKAI PREPARATION NOTE</span></span>
+  </a>
+  <div class="header-right"><span class="header-note">人数から、段取りまで。</span><span class="badge"><span class="badge-dot"></span>演習用デモ</span></div>
+ </header>
+ <main id="top">
+  <section class="hero" aria-labelledby="page-title">
+   <div><p class="eyebrow">LESS GUESSWORK, BETTER PREPARATION.</p><h1 id="page-title">仕込みの見通しを、<br>ひと目で。</h1><p class="hero-copy">人数とコースを選んで、開催日を入れるだけ。<br>必要な食材と、発注する日をひとつのメモに。</p></div>
+   <aside class="hero-note"><svg aria-hidden="true" viewBox="0 0 60 60" fill="none"><path d="M12 47c15-3 25-13 34-30M25 35C13 34 12 22 12 17c12 1 18 8 13 18Zm11-10c-5-12 3-19 10-21 5 11 1 18-10 21Zm-9 9c14 2 22-3 25-10-11-5-20-1-25 10Z" stroke="#59724b" stroke-width="1.4"/></svg><strong>余裕のある準備を。</strong><p>基本量に5%の予備を加算。<br>仕入れ単位と営業日まで、<br>まとめて確認できます。</p></aside>
+  </section>
+  <div class="workspace">
+   <form id="planner-form" class="card form-card" novalidate>
+    <h2 class="card-heading"><span class="step-number">01</span>予約を入力</h2>
+    <div class="field">
+     <div class="label-line"><label class="field-label" for="headcount">参加人数</label><span class="optional-note">1〜200名</span></div>
+     <div class="headcount-control"><button type="button" id="decrease" class="stepper" aria-label="人数を1名減らす">−</button><div class="count-wrap"><input id="headcount" name="headcount" type="number" min="1" max="200" step="1" value="20" inputmode="numeric" required aria-describedby="headcount-error"><span class="count-unit" aria-hidden="true">名</span></div><button type="button" id="increase" class="stepper" aria-label="人数を1名増やす">＋</button></div>
+     <div class="preset-row" aria-label="人数の候補"><button class="preset" type="button" data-count="10">10名</button><button class="preset active" type="button" data-count="20">20名</button><button class="preset" type="button" data-count="40">40名</button></div>
+     <p class="field-error" id="headcount-error" hidden></p>
+    </div>
+    <fieldset class="field" style="border:0;padding:0;min-width:0;margin-left:0;margin-right:0">
+     <legend class="field-label" style="padding:0;margin-bottom:10px">コース</legend>
+     <div class="course-list">
+      <label class="course-option"><input type="radio" name="course" value="nagomi" checked><span class="course-label"><span class="course-title">和みコース</span><span class="course-description">鶏料理と季節の野菜</span></span><span class="course-number" aria-hidden="true">01</span></label>
+      <label class="course-option"><input type="radio" name="course" value="irodori"><span class="course-label"><span class="course-title">彩りコース</span><span class="course-description">豆腐・野菜をたっぷり</span></span><span class="course-number" aria-hidden="true">02</span></label>
+      <label class="course-option"><input type="radio" name="course" value="gochisou"><span class="course-label"><span class="course-title">ごちそうコース</span><span class="course-description">魚とお肉の組み合わせ</span></span><span class="course-number" aria-hidden="true">03</span></label>
+     </div><p class="field-error" id="course-error" hidden></p>
+    </fieldset>
+    <div class="field">
+     <div class="label-line"><label class="field-label" for="banquet-date">開催日</label><span class="optional-note">日本時間</span></div>
+     <input class="date-input" type="date" id="banquet-date" name="banquet-date" required aria-describedby="date-help date-error">
+     <p class="field-help" id="date-help">今日から365日以内の日付を選べます。</p><p class="field-error" id="date-error" hidden></p>
+    </div>
+    <button class="submit" type="submit">仕込みプランを確認する<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="form-caption">入力すると、右側のプランも更新されます。</p>
+    <div class="form-rule"><strong>このノートについて</strong><p>食材・分量・仕入れ条件はすべて架空です。<br>入力は端末内で計算し、保存・送信しません。</p></div>
+   </form>
+   <div class="results-column" id="results" tabindex="-1">
+    <section class="card empty-state" id="empty-state" hidden><div class="empty-icon" aria-hidden="true">!</div><h2>入力内容を確認してください</h2><p>人数・コース・開催日がそろうと、<br>仕込みプランを表示します。</p></section>
+    <section id="plan-summary" class="plan-top" aria-labelledby="plan-title">
+     <p class="plan-kicker">YOUR PREPARATION PLAN</p><h2 class="plan-title" id="plan-title"></h2><div id="plan-date" class="plan-date"></div>
+     <div class="plan-metrics"><div class="metric"><b id="ingredient-total">6</b>食材</div><div class="metric"><b>5%</b>予備を加算</div><div class="metric"><b id="supplier-total">3</b>発注グループ</div></div>
+    </section>
+    <section class="card result-card" id="plan-details" aria-labelledby="ingredient-heading">
+     <div class="section-top"><h2 class="card-heading" id="ingredient-heading"><span class="step-number">02</span>仕込みと発注の目安</h2><span class="small-note">予備5%を含む</span></div>
+     <div class="table-wrap"><table><caption class="sr-only">食材ごとの仕込み量、発注目安、発注締切</caption><thead><tr><th scope="col">食材</th><th scope="col">仕込み量</th><th scope="col">発注目安</th><th scope="col">発注締切</th></tr></thead><tbody id="ingredient-rows"></tbody></table></div>
+     <p class="table-footnote">仕込み量は10g・10mL単位で切り上げ。発注目安は、仕込み量を満たす包装数です。在庫は差し引いていません。</p>
+     <div class="section-top" style="margin-top:26px"><h2 class="card-heading" id="deadline-heading"><span class="step-number">03</span>発注カレンダー</h2><span class="small-note">締切の早い順</span></div>
+     <div class="deadlines" id="deadline-list" aria-labelledby="deadline-heading"></div>
+     <p class="deadline-warning" id="deadline-warning" hidden>一部の発注締切を過ぎています。このプランは自動発注しません。実際の仕入れ可否を確認してください。</p>
+     <div class="action-row"><button type="button" class="secondary" id="copy-button"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.5" stroke="currentColor"/><path d="M10 3V2H2v9h1" stroke="currentColor" stroke-linejoin="round"/></svg>メモをコピー</button><button type="button" class="secondary" id="print-button"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 5V2h8v3M4 12H2V5h12v7h-2M4 9h8v5H4V9Z" stroke="currentColor" stroke-linejoin="round"/><path d="M11 7h1" stroke="currentColor" stroke-linecap="round"/></svg>印刷する</button><span class="action-hint">買い出し前の確認に。</span></div>
+     <p class="print-only">演習用データ。仕込み量＝人数×1人分×1.05を10g・10mL単位で切り上げ。発注目安は包装単位で切り上げ、在庫未控除。営業日は月〜金、土日休業、祝日は未考慮。締切時刻は日本時間。実際の発注は別途確認してください。</p>
+    </section>
+    <section class="card checklist-card" id="checklist-card"><div class="checklist-header"><h2>最後に、ひと呼吸。</h2><span class="checklist-count" id="checklist-count">0 / 3 確認</span></div><div class="checklist"><label><input type="checkbox"><span>人数・開催日・コースを予約内容と照合した</span></label><label><input type="checkbox"><span>在庫・包装サイズ・実際の仕入れ条件を確認した</span></label><label><input type="checkbox"><span>アレルギーや個別対応を別途確認した</span></label></div></section>
+   </div>
+  </div>
+  <details class="rules" id="rules"><summary>計算ルールと、この演習での前提</summary><div class="rules-grid"><div><h3>01　仕込み量と包装数</h3><p>各食材の1人分の量 × 人数 × 1.05を、10gまたは10mL単位で切り上げます。発注数は「仕込み量 ÷ 包装量」を整数に切り上げます。例：米90g × 20名 × 1.05＝1,890g。2kg袋なら1袋です。米は炊飯前の重量です。</p></div><div><h3>02　発注の締切</h3><p>開催日を含めず、営業日をさかのぼります。乾物は3営業日前12:00、精肉は2営業日前12:00、鮮魚は2営業日前11:00、青果・冷蔵品は1営業日前15:00。営業日＝月〜金、土日休業。祝日・臨時休業は考慮しません。時刻は日本時間です。</p></div><div><h3>03　演習用のデータです</h3><p>コース、食材、分量、包装量、仕入れ先区分は架空の設定です。アレルギー、衛生、栄養、調理ロスや個別の仕入れ事情を保証するものではありません。実務では店のレシピ・在庫・取引条件に置き換えてください。</p></div><div><h3>04　データの扱い</h3><p>外部API・ログイン・通信・解析ツールは使いません。入力はブラウザ内だけで計算し、保存しません。再読み込みすると初期値に戻ります。コピー操作では表示中のプランをクリップボードへ転記します。発注は行いません。</p></div></div></details>
+ </main>
+ <footer class="site-footer"><span class="footer-tag">TGS 2026 / AI駆動開発 演習</span><span>小さな道具で、段取りを少し軽く。</span></footer>
+</div>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="copy-dialog" aria-labelledby="copy-dialog-title"><h2 id="copy-dialog-title">仕込みメモ</h2><p>自動コピーが利用できませんでした。下の文章を選択してコピーしてください。</p><textarea id="copy-text" readonly aria-label="コピー用の仕込みメモ"></textarea><div class="dialog-actions"><button type="button" class="secondary" id="select-copy-text">全文を選択</button><button type="button" class="secondary" id="close-copy-dialog">閉じる</button></div></dialog>
+<script id="calculation-core">
+'use strict';
+globalThis.EnkaiCore = (() => {
+ const DAY = 86400000;
+ const suppliers = {
+  dry:{name:'乾物',days:3,time:'12:00'},
+  meat:{name:'精肉',days:2,time:'12:00'},
+  seafood:{name:'鮮魚',days:2,time:'11:00'},
+  produce:{name:'青果・冷蔵品',days:1,time:'15:00'}
+ };
+ const ingredients = {
+  rice:{name:'米（炊飯前）',unit:'g',pack:2000,packUnit:'袋',supplier:'dry'},
+  chicken:{name:'鶏もも肉',unit:'g',pack:1000,packUnit:'パック',supplier:'meat'},
+  potato:{name:'じゃがいも',unit:'g',pack:1000,packUnit:'袋',supplier:'produce'},
+  greens:{name:'青菜',unit:'g',pack:500,packUnit:'袋',supplier:'produce'},
+  tofu:{name:'豆腐',unit:'g',pack:300,packUnit:'丁',supplier:'produce'},
+  dashi:{name:'だし',unit:'mL',pack:1000,packUnit:'本',supplier:'dry'},
+  pumpkin:{name:'かぼちゃ',unit:'g',pack:1000,packUnit:'パック',supplier:'produce'},
+  mushroom:{name:'きのこ',unit:'g',pack:200,packUnit:'パック',supplier:'produce'},
+  salmon:{name:'鮭',unit:'g',pack:1000,packUnit:'パック',supplier:'seafood'},
+  pork:{name:'豚ロース',unit:'g',pack:1000,packUnit:'パック',supplier:'meat'}
+ };
+ const courses = {
+  nagomi:{name:'和みコース',items:[['rice',90],['chicken',130],['potato',90],['greens',60],['tofu',80],['dashi',150]]},
+  irodori:{name:'彩りコース',items:[['rice',80],['tofu',150],['pumpkin',100],['mushroom',60],['greens',80],['dashi',160]]},
+  gochisou:{name:'ごちそうコース',items:[['rice',90],['salmon',120],['pork',100],['mushroom',60],['greens',80],['dashi',150]]}
+ };
+ function parseDate(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+  const [year,month,day]=value.split('-').map(Number);
+  if(year<2000||year>2200)return null;
+  const date=new Date(Date.UTC(year,month-1,day));
+  if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return null;
+  return date;
+ }
+ function isoDate(date){return date.toISOString().slice(0,10);}
+ function addDays(value,n){const date=parseDate(value);if(!date)throw new Error('Invalid date');return isoDate(new Date(date.getTime()+n*DAY));}
+ function jstToday(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const get=type=>parts.find(p=>p.type===type).value;
+  return `${get('year')}-${get('month')}-${get('day')}`;
+ }
+ function previousBusinessDay(value,count){
+  const date=parseDate(value);if(!date||!Number.isInteger(count)||count<1)throw new Error('Invalid business day request');
+  let remaining=count;
+  while(remaining>0){date.setUTCDate(date.getUTCDate()-1);if(date.getUTCDay()!==0&&date.getUTCDay()!==6)remaining--;}
+  return isoDate(date);
+ }
+ function validate(input,today=jstToday()){
+  const errors={};const raw=String(input.headcount??'').trim();
+  if(!/^\d+$/.test(raw)||Number(raw)<1||Number(raw)>200)errors.headcount='人数は1〜200の整数で入力してください。';
+  if(!Object.prototype.hasOwnProperty.call(courses,input.course))errors.course='コースを1つ選んでください。';
+  const date=parseDate(input.date);const current=parseDate(today);
+  if(!date)errors.date='正しい開催日を入力してください。';
+  else if(date<current)errors.date='開催日は今日以降の日付を選んでください。';
+  else if(date.getTime()>current.getTime()+365*DAY)errors.date='開催日は今日から365日以内で選んでください。';
+  return {valid:Object.keys(errors).length===0,errors,headcount:Number(raw)};
+ }
+ function calculate(input,options={}){
+  const now=options.now??new Date();const today=options.today??jstToday(now);
+  const validation=validate(input,today);if(!validation.valid)return {...validation,plan:null};
+  const course=courses[input.course];const headcount=validation.headcount;
+  const used=new Set();
+  const rows=course.items.map(([id,perPerson])=>{
+   const item=ingredients[id];const supplier=suppliers[item.supplier];used.add(item.supplier);
+   const base=perPerson*headcount;
+   const prep=Math.ceil(base*105/1000)*10;
+   const packs=Math.ceil(prep/item.pack);
+   return {id,...item,perPerson,base,prep,packs,purchase:packs*item.pack,due:previousBusinessDay(input.date,supplier.days),dueTime:supplier.time};
+  });
+  const deadlines=[...used].map(id=>{
+   const supplier=suppliers[id];const date=previousBusinessDay(input.date,supplier.days);
+   return {id,...supplier,date,overdue:now.getTime()>Date.parse(`${date}T${supplier.time}:00+09:00`),items:rows.filter(r=>r.supplier===id).map(r=>r.name)};
+  }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  return {valid:true,errors:{},plan:{headcount,course:input.course,courseName:course.name,date:input.date,rows,deadlines}};
+ }
+ function quantity(value,unit){const big=value>=1000;const n=big?value/1000:value;return `${new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2}).format(n)}${big?(unit==='g'?'kg':'L'):unit}`;}
+ function formatDate(value,full=false){const date=parseDate(value);if(!date)return '';const weekday='日月火水木金土'[date.getUTCDay()];return `${full?date.getUTCFullYear()+'年':''}${date.getUTCMonth()+1}月${date.getUTCDate()}日（${weekday}）`;}
+ return Object.freeze({courses,suppliers,ingredients,parseDate,isoDate,addDays,jstToday,previousBusinessDay,validate,calculate,quantity,formatDate});
+})();
+</script>
+<script id="app-ui">
+'use strict';
+(() => {
+ const core=globalThis.EnkaiCore;
+ const $=id=>document.getElementById(id);
+ const form=$('planner-form');const count=$('headcount');const date=$('banquet-date');
+ let currentPlan=null;let toastTimer;let announceTimer;let previousSignature='';
+ const today=core.jstToday();date.min=today;date.max=core.addDays(today,365);date.value=core.addDays(today,7);
+ const input=()=>({headcount:count.value,course:form.elements.course.value,date:date.value});
+ function element(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+ function showError(id,message,control){const el=$(id);el.hidden=!message;el.textContent=message||'';if(control)control.setAttribute('aria-invalid',message?'true':'false');}
+ function resetChecklist(){document.querySelectorAll('.checklist input').forEach(el=>el.checked=false);$('checklist-count').textContent='0 / 3 確認';}
+ function render(announce=false){
+  const value=input();const result=core.calculate(value);const signature=JSON.stringify(value);
+  if(signature!==previousSignature){resetChecklist();previousSignature=signature;}
+  showError('headcount-error',result.errors.headcount,count);showError('date-error',result.errors.date,date);showError('course-error',result.errors.course);
+  document.querySelectorAll('.preset').forEach(button=>button.classList.toggle('active',button.dataset.count===count.value));
+  $('decrease').disabled=/^\d+$/.test(count.value)&&Number(count.value)<=1;
+  $('increase').disabled=/^\d+$/.test(count.value)&&Number(count.value)>=200;
+  currentPlan=result.plan;
+  $('empty-state').hidden=result.valid;$('plan-summary').hidden=!result.valid;$('plan-details').hidden=!result.valid;$('checklist-card').hidden=!result.valid;
+  $('copy-button').disabled=!result.valid;$('print-button').disabled=!result.valid;
+  clearTimeout(announceTimer);
+  if(!result.valid){$('live-status').textContent='入力内容に誤りがあります。表示された説明を確認してください。';return false;}
+  const p=result.plan;
+  $('plan-title').replaceChildren(element('span','',String(p.headcount)),document.createTextNode(`名の、${p.courseName}`));
+  $('plan-date').textContent=`開催日　${core.formatDate(p.date,true)}`;
+  $('ingredient-total').textContent=p.rows.length;$('supplier-total').textContent=p.deadlines.length;
+  const rows=document.createDocumentFragment();
+  p.rows.forEach(row=>{
+   const tr=document.createElement('tr');
+   const name=element('td');name.append(element('span','ingredient-name',row.name),element('span','ingredient-unit',`1名分 ${core.quantity(row.perPerson,row.unit)}`));
+   const prep=element('td');prep.append(element('span','quantity',core.quantity(row.prep,row.unit)));
+   const packs=element('td');packs.append(element('span','pack-main',`${row.packs}${row.packUnit}`),element('span','pack-sub',`${core.quantity(row.pack,row.unit)} / ${row.packUnit}`));
+   const due=element('td');const d=core.parseDate(row.due);due.append(element('span','due-small',`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日月火水木金土'[d.getUTCDay()]}）`),element('span','due-time',`${row.dueTime} まで`));
+   tr.append(name,prep,packs,due);rows.append(tr);
+  });$('ingredient-rows').replaceChildren(rows);
+  const deadlines=document.createDocumentFragment();
+  p.deadlines.forEach(item=>{
+   const row=element('div',`deadline-row${item.overdue?' overdue':''}`);const d=core.parseDate(item.date);
+   const day=element('div','calendar-day');day.setAttribute('aria-hidden','true');day.append(element('small','',`${d.getUTCMonth()+1}月`),element('b','',String(d.getUTCDate())));
+   const detail=element('div');detail.append(element('div','deadline-name',`${item.name}　${core.formatDate(item.date)} ${item.time}`),element('div','deadline-desc',`${item.days}営業日前 · ${item.items.join('、')}`));
+   const status=element('span','deadline-status',item.overdue?'締切超過':'発注の目安');row.append(day,detail,status);deadlines.append(row);
+  });$('deadline-list').replaceChildren(deadlines);$('deadline-warning').hidden=!p.deadlines.some(x=>x.overdue);
+  if(announce)announceTimer=setTimeout(()=>$('live-status').textContent=`${p.headcount}名、${p.courseName}、${core.formatDate(p.date)}のプランを更新しました。`,180);
+  return true;
+ }
+ form.addEventListener('input',()=>render(true));
+ form.addEventListener('change',()=>render(true));
+ form.addEventListener('submit',event=>{event.preventDefault();if(render(true)){if(matchMedia('(max-width:760px)').matches)$('results').scrollIntoView({behavior:'smooth',block:'start'});showToast('現在の条件でプランを更新しました');}else{form.querySelector('[aria-invalid="true"]')?.focus();}});
+ ['decrease','increase'].forEach(id=>$(id).addEventListener('click',()=>{const valid=/^\d+$/.test(count.value)&&Number(count.value)>=1&&Number(count.value)<=200;const start=valid?Number(count.value):1;count.value=String(Math.max(1,Math.min(200,start+(id==='increase'?1:-1))));render(true);}));
+ document.querySelectorAll('[data-count]').forEach(button=>button.addEventListener('click',()=>{count.value=button.dataset.count;render(true);}));
+ document.querySelectorAll('.checklist input').forEach(box=>box.addEventListener('change',()=>{$('checklist-count').textContent=`${document.querySelectorAll('.checklist input:checked').length} / 3 確認`;}));
+ function memo(p){
+  const lines=['宴会仕込みノート（演習用）',`開催日：${core.formatDate(p.date,true)}`,`人数：${p.headcount}名 / ${p.courseName}`,'','【仕込み・発注】'];
+  p.rows.forEach(r=>lines.push(`${r.name}：仕込み ${core.quantity(r.prep,r.unit)} / 発注 ${core.quantity(r.pack,r.unit)}×${r.packs}${r.packUnit} / 締切 ${core.formatDate(r.due,true)} ${r.dueTime}`));
+  lines.push('','【発注締切（日本時間）】');p.deadlines.forEach(d=>lines.push(`${core.formatDate(d.date,true)} ${d.time}　${d.name}${d.overdue?'［締切超過］':''}`));
+  lines.push('','計算：1名分×人数×1.05、10g・10mL単位で切り上げ。包装数も切り上げ。在庫未控除。','営業日：月〜金、土日休業。祝日・臨時休業は未考慮。データは架空の演習用。自動発注は行いません。');return lines.join('\n');
+ }
+ function showToast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
+ $('copy-button').addEventListener('click',async()=>{
+  if(!render(false)||!currentPlan)return;const text=memo(currentPlan);
+  try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);showToast('仕込みメモをコピーしました');}
+  catch{$('copy-text').value=text;$('copy-dialog').showModal();$('copy-text').focus();$('copy-text').select();}
+ });
+ $('select-copy-text').addEventListener('click',()=>{$('copy-text').focus();$('copy-text').select();});$('close-copy-dialog').addEventListener('click',()=>$('copy-dialog').close());
+ $('print-button').addEventListener('click',()=>{if(render(false))window.print();});
+ window.addEventListener('focus',()=>{const current=core.jstToday();date.min=current;date.max=core.addDays(current,365);render(false);});
+ render(false);
+})();
+</script>
+</body>
+</html>
